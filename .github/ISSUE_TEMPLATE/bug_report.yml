@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **This repository is public.** Everything you write here, including pasted output, is published and stays in GitHub's history.
+        > Don't include real paths, names of private repositories, company or client names, tokens, keys or passwords.
+        > Replace them with generic placeholders, such as `~/projects/my-app` or `my-app`.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public repository
+      options:
+        - label: I replaced real paths, private repository names, company names and secrets with placeholders.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The release, tag or commit you are using.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, its version and architecture, and anything else relevant.
+      placeholder: macOS 27 on Apple Silicon
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead, with any error message.
+    validations:
+      required: true
